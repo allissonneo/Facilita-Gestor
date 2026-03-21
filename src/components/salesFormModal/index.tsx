@@ -1,7 +1,6 @@
 import { Trash2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { Cliente, FormaPagamento, Produto, Venda } from "../../types";
-import type { User } from "@supabase/supabase-js";
 import "./styles.scss";
 
 type Profile = {

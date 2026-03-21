@@ -58,7 +58,7 @@ export default function UserFormModal({
     if (!form.nome) return;
 
     const usuarioFinal: Usuario = {
-        id: userToEdit ? userToEdit.id : Date.now(),
+        id: userToEdit ? userToEdit.id : crypto.randomUUID(),
         nome: form.nome,
         email: form.email || undefined,
         telefone: form.telefone || undefined,
