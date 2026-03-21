@@ -5,7 +5,7 @@ export const vendas: Venda[] = [
     id: 1,
     clienteId: 1,
     clienteNome: "Carlos Lima",
-    usuarioId: 1,
+    usuarioId: "1",
     usuarioNome: "Allisson Neo",
     itens: [
       {
@@ -31,7 +31,7 @@ export const vendas: Venda[] = [
     id: 2,
     clienteId: 2,
     clienteNome: "Mariana Souza",
-    usuarioId: 2,
+    usuarioId: "2",
     usuarioNome: "Sócio Facilita",
     itens: [
       {
