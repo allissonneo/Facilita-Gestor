@@ -1,0 +1,51 @@
+:root {
+  --bg: #07101d;
+  --bg-elevated: #0b1527;
+  --surface: #ffffff0d;
+  --surface-2: #ffffff12;
+  --surface-3: #ffffff18;
+  --surface-solid: #0e1728;
+  --border: #ffffff14;
+  --border-strong: #ffffff22;
+
+  --text: #f8fafc;
+  --text-soft: #a5b4cc;
+  --text-muted: #6f819d;
+
+  --white: #ffffff;
+  --black: #000000;
+  --dark: #020617;
+
+  --primary: #7c3aed;
+  --primary-soft: #7c3aed22;
+  --primary-strong: #8b5cf6;
+  --secondary: #22c55e;
+  --secondary-soft: #22c55e22;
+  --danger: #f43f5e;
+  --danger-soft: #f43f5e22;
+  --warning: #f59e0b;
+  --warning-soft: #f59e0b22;
+  --info: #38bdf8;
+  --info-soft: #38bdf822;
+
+  --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
+  --gradient-surface: linear-gradient(180deg, #ffffff14 0%, #ffffff08 100%);
+  --gradient-outline: linear-gradient(135deg, #ffffff24 0%, #ffffff05 100%);
+
+  --shadow-xs: 0 4px 12px #00000014;
+  --shadow-sm: 0 10px 24px #00000020;
+  --shadow-md: 0 18px 40px #0000002b;
+  --shadow-lg: 0 28px 60px #0000003d;
+  --shadow-glow: 0 0 0 1px #ffffff0a, 0 16px 40px #00000033;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --sidebar-width: 292px;
+  --container-padding: 24px;
+
+  --transition-fast: 0.18s ease;
+  --transition: 0.25s ease;
+}

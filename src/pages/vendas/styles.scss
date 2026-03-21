@@ -1,0 +1,237 @@
+@use "../../styles/_mixins" as *;
+
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+.vendas-page {
+  padding: var(--container-padding);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.vendas-header {
+  @include card;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  &__eyebrow {
+    margin: 0;
+    color: var(--primary-strong);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  &__title {
+    margin: 8px 0 0;
+    font-size: 2rem;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  &__text {
+    margin: 10px 0 0;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+}
+
+.vendas-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vendas-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric-card {
+  @include card;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  span {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+  }
+
+  strong {
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+  }
+}
+
+.vendas-card {
+  @include card;
+  padding: 18px;
+}
+
+.vendas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.venda-item {
+  padding: 16px;
+  border-radius: 18px;
+  background: #ffffff08;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+
+    h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    p {
+      margin: 6px 0 0;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+    }
+  }
+
+  &__value {
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+.payment-pill,
+.sale-product-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.payment-pill {
+  background: #7fff0022;
+  color: var(--primary-strong);
+}
+
+.sale-product-pill {
+  background: #ffffff0a;
+  color: var(--text-soft);
+}
+
+.icon-button,
+.primary-button,
+.ghost-button {
+  @include hover-lift;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.primary-button {
+  min-height: 46px;
+  padding: 0 16px;
+  background: var(--gradient-primary);
+  color: var(--dark);
+  box-shadow: 0 14px 28px #7fff0024;
+}
+
+.ghost-button {
+  min-height: 46px;
+  padding: 0 16px;
+  background: #ffffff0a;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-soft);
+  padding: 28px 0;
+}
+
+@media (max-width: 920px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .vendas-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .vendas-header__actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .ghost-button,
+  .primary-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .vendas-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .venda-item__top {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 640px) {
+  .vendas-page {
+    padding: 16px;
+  }
+
+  .vendas-header,
+  .vendas-card,
+  .metric-card {
+    padding: 16px;
+  }
+}
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #ffffff0a;
+  color: var(--text-soft);
+}

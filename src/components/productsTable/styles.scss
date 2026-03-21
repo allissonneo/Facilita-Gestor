@@ -1,0 +1,79 @@
+.products-table-wrapper {
+  overflow-x: auto;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    text-align: left;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  th {
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  td {
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+
+  tbody tr:hover {
+    background: #ffffff08;
+  }
+}
+
+.product-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  strong {
+    font-size: 0.96rem;
+  }
+
+  span {
+    color: var(--text-soft);
+    font-size: 0.84rem;
+  }
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  &--normal {
+    background: #22c55e22;
+    color: #86efac;
+  }
+
+  &--warning {
+    background: #f59e0b22;
+    color: #fcd34d;
+  }
+
+  &--danger {
+    background: #f43f5e22;
+    color: #fda4af;
+  }
+}
+
+.empty-table {
+  color: var(--text-soft);
+  text-align: center;
+  padding: 18px 0;
+}

@@ -1,0 +1,144 @@
+@use "../../styles/_mixins" as *;
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.login-card {
+  @include card;
+  width: 100%;
+  max-width: 460px;
+  padding: 28px;
+
+  &__eyebrow {
+    margin: 0;
+    color: var(--primary-strong);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  &__title {
+    margin: 10px 0 0;
+    font-size: 2rem;
+    letter-spacing: -0.04em;
+  }
+
+  &__text {
+    margin: 10px 0 0;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+}
+
+.login-form {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-soft);
+  }
+
+  input {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: #081120cc;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  input::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    padding-right: 48px;
+  }
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: transparent;
+  border: 0;
+  color: var(--text-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.login-error {
+  margin: 0;
+  color: #fda4af;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.primary-button {
+  @include hover-lift;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  color: var(--dark);
+  box-shadow: 0 14px 28px #7fff0024;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.login-help {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #ffffff0a;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+
+  strong {
+    color: var(--text);
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .login-card {
+    padding: 20px;
+  }
+}

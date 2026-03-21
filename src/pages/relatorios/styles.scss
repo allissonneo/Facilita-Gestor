@@ -1,0 +1,214 @@
+@use "../../styles/_mixins" as *;
+
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+.relatorios-page {
+  padding: var(--container-padding);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.relatorios-header {
+  @include card;
+  padding: 22px;
+
+  &__eyebrow {
+    margin: 0;
+    color: var(--primary-strong);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  &__title {
+    margin: 8px 0 0;
+    font-size: 2rem;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  &__text {
+    margin: 10px 0 0;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+}
+
+.relatorios-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric-card {
+  @include card;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  span {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+  }
+
+  strong {
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+  }
+}
+
+.relatorios-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.report-card {
+  @include card;
+  padding: 20px;
+  grid-column: span 6;
+
+  &--full {
+    grid-column: span 12;
+  }
+}
+
+.report-card__header {
+  margin-bottom: 16px;
+}
+
+.report-card__eyebrow {
+  margin: 0;
+  color: var(--primary-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.report-card__title {
+  margin: 8px 0 0;
+  font-size: 1.3rem;
+  letter-spacing: -0.03em;
+}
+
+.report-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.report-item {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #ffffff08;
+  border: 1px solid var(--border);
+
+  strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.96rem;
+  }
+
+  span {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+  }
+
+  &--inline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    strong {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.payment-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: #ffffff08;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  span {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+  }
+
+  strong {
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+  }
+}
+
+.empty-state {
+  color: var(--text-soft);
+  text-align: center;
+  padding: 20px 0;
+}
+
+@media (max-width: 1100px) {
+  .relatorios-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-card {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 920px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .relatorios-page {
+    padding: 16px;
+  }
+
+  .relatorios-header,
+  .metric-card,
+  .report-card {
+    padding: 16px;
+  }
+
+  .relatorios-metrics,
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-item--inline {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.page-error {
+  color: #fda4af;
+  margin: 0;
+}
+
+.page-loading {
+  color: var(--text-soft);
+  margin: 0;
+}
