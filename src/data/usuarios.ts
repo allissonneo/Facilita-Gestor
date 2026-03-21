@@ -2,7 +2,7 @@ import type { Usuario } from "../types";
 
 export const usuarios: Usuario[] = [
   {
-    id: 1,
+    id: "1",
     nome: "Allisson Neo",
     email: "allisson@facilita.com",
     telefone: "(88) 99660-0351",
@@ -11,7 +11,7 @@ export const usuarios: Usuario[] = [
     ativo: true,
   },
   {
-    id: 2,
+    id: "2",
     nome: "Ronald Damasceno",
     email: "ronald@facilita.com",
     telefone: "(88) 99999-2222",
