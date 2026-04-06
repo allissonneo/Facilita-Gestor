@@ -41,6 +41,7 @@ export type ItemVenda = {
   quantidade: number;
   precoUnitario: number;
   subtotal: number;
+  isCortesia?: boolean;
 };
 
 export type FormaPagamento = "Dinheiro" | "Pix" | "Cartão";
@@ -52,8 +53,12 @@ export type Venda = {
   usuarioId: string;
   usuarioNome: string;
   itens: ItemVenda[];
+  subtotal?: number;
+  descontoValor?: number;
+  cupom?: string;
+  observacao?: string;
   valorTotal: number;
-  formaPagamento: "Dinheiro" | "Pix" | "Cartão";
+  formaPagamento: "Dinheiro" | "Pix" | "Cartão" ;
   data: string;
 };
 
@@ -73,4 +78,18 @@ export type Fornecedor = {
   telefone: string;
   email?: string;
   observacoes?: string;
+};
+
+export type TipoCortesia = "Shaker" | "Suplemento";
+
+export type Cortesia = {
+  id: number;
+  produtoId?: number;
+  produtoNome: string;
+  tipo: TipoCortesia;
+  quantidade: number;
+  usuarioId: string;
+  usuarioNome: string;
+  observacao?: string;
+  data: string;
 };

@@ -120,12 +120,20 @@ export default function Vendas() {
                   <div className="venda-item__meta">
                     <span className="payment-pill">{venda.formaPagamento}</span>
                     <span className="user-pill">{venda.usuarioNome}</span>
+                    {venda.cupom && <span className="user-pill">Cupom: {venda.cupom}</span>}
                   </div>
+
+                  {(venda.descontoValor ?? 0) > 0 && (
+                    <p className="venda-item__discount">
+                      Desconto: R$ {(venda.descontoValor ?? 0).toFixed(2).replace(".", ",")}
+                    </p>
+                  )}
 
                   <div className="venda-item__products">
                     {venda.itens.map((item) => (
                       <span key={`${venda.id}-${item.produtoId}`} className="sale-product-pill">
                         {item.quantidade}x {item.nomeProduto}
+                        {item.isCortesia ? " • cortesia" : ""}
                       </span>
                     ))}
                   </div>

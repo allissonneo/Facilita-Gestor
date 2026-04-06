@@ -23,6 +23,7 @@ type SaleFormModalProps = {
 type SaleItemForm = {
   produtoId: string;
   quantidade: string;
+  isCortesia: boolean;
 };
 
 const formasPagamento: FormaPagamento[] = ["Dinheiro", "Pix", "Cartão"];
@@ -37,7 +38,12 @@ export default function SaleFormModal({
 }: SaleFormModalProps) {
   const [clienteId, setClienteId] = useState("");
   const [formaPagamento, setFormaPagamento] = useState<FormaPagamento>("Pix");
-  const [itens, setItens] = useState<SaleItemForm[]>([{ produtoId: "", quantidade: "1" }]);
+  const [cupom, setCupom] = useState("");
+  const [descontoValor, setDescontoValor] = useState(0);
+  const [observacao, setObservacao] = useState("");
+  const [itens, setItens] = useState<SaleItemForm[]>([
+    { produtoId: "", quantidade: "1", isCortesia: false },
+  ]);
 
   const produtosAtivos = useMemo(() => {
     return produtos.filter((produto) => produto.ativo && produto.estoque > 0);
@@ -45,14 +51,21 @@ export default function SaleFormModal({
 
   if (!isOpen) return null;
 
-  const updateItem = (index: number, field: keyof SaleItemForm, value: string) => {
+  const updateItem = (
+    index: number,
+    field: keyof SaleItemForm,
+    value: string | boolean
+  ) => {
     setItens((prev) =>
       prev.map((item, i) => (i === index ? { ...item, [field]: value } : item))
     );
   };
 
   const addItem = () => {
-    setItens((prev) => [...prev, { produtoId: "", quantidade: "1" }]);
+    setItens((prev) => [
+      ...prev,
+      { produtoId: "", quantidade: "1", isCortesia: false },
+    ]);
   };
 
   const removeItem = (index: number) => {
@@ -66,17 +79,21 @@ export default function SaleFormModal({
 
       if (!produto || !quantidade || quantidade <= 0) return null;
 
+      const subtotal = item.isCortesia ? 0 : produto.precoVenda * quantidade;
+
       return {
         produtoId: produto.id,
         nomeProduto: produto.nome,
         quantidade,
         precoUnitario: produto.precoVenda,
-        subtotal: produto.precoVenda * quantidade,
+        subtotal,
+        isCortesia: item.isCortesia,
       };
     })
     .filter(Boolean);
 
-  const valorTotal = itensCalculados.reduce((acc, item) => acc + item!.subtotal, 0);
+  const subtotal = itensCalculados.reduce((acc, item) => acc + item!.subtotal, 0);
+  const valorTotal = Math.max(subtotal - descontoValor, 0);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,15 +108,23 @@ export default function SaleFormModal({
       usuarioId: profile.id,
       usuarioNome: profile.nome,
       itens: itensCalculados as Venda["itens"],
+      subtotal,
+      descontoValor,
+      cupom: cupom.trim() || undefined,
+      observacao: observacao.trim() || undefined,
       valorTotal,
       formaPagamento,
       data: new Date().toISOString(),
     };
 
     onSave(novaVenda);
+
     setClienteId("");
     setFormaPagamento("Pix");
-    setItens([{ produtoId: "", quantidade: "1" }]);
+    setCupom("");
+    setDescontoValor(0);
+    setObservacao("");
+    setItens([{ produtoId: "", quantidade: "1", isCortesia: false }]);
     onClose();
   };
 
@@ -118,7 +143,7 @@ export default function SaleFormModal({
         </div>
 
         <form className="sale-form" onSubmit={handleSubmit}>
-          <div className="sale-form__top">
+          <div className="sale-form__top sale-form__top--triple">
             <label className="form-field">
               <span>Cliente</span>
               <select value={clienteId} onChange={(e) => setClienteId(e.target.value)}>
@@ -144,11 +169,44 @@ export default function SaleFormModal({
                 ))}
               </select>
             </label>
+
+            <label className="form-field">
+              <span>Cupom</span>
+              <input
+                type="text"
+                placeholder="Ex: CLIENTE10"
+                value={cupom}
+                onChange={(e) => setCupom(e.target.value)}
+              />
+            </label>
+          </div>
+
+          <div className="sale-form__top">
+            <label className="form-field">
+              <span>Desconto (R$)</span>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={descontoValor}
+                onChange={(e) => setDescontoValor(Number(e.target.value))}
+              />
+            </label>
+
+            <label className="form-field">
+              <span>Observação</span>
+              <input
+                type="text"
+                placeholder="Ex: cliente fidelizado"
+                value={observacao}
+                onChange={(e) => setObservacao(e.target.value)}
+              />
+            </label>
           </div>
 
           <div className="sale-items">
             {itens.map((item, index) => (
-              <div key={index} className="sale-item-row">
+              <div key={index} className="sale-item-row sale-item-row--cortesia">
                 <label className="form-field">
                   <span>Produto</span>
                   <select
@@ -171,6 +229,15 @@ export default function SaleFormModal({
                     min="1"
                     value={item.quantidade}
                     onChange={(e) => updateItem(index, "quantidade", e.target.value)}
+                  />
+                </label>
+
+                <label className="form-field sale-item-row__checkbox">
+                  <span>Cortesia</span>
+                  <input
+                    type="checkbox"
+                    checked={item.isCortesia}
+                    onChange={(e) => updateItem(index, "isCortesia", e.target.checked)}
                   />
                 </label>
 
@@ -197,13 +264,29 @@ export default function SaleFormModal({
 
             <div className="sale-summary__list">
               {itensCalculados.map((item) => (
-                <div key={`${item!.produtoId}-${item!.quantidade}`} className="sale-summary__row">
+                <div
+                  key={`${item!.produtoId}-${item!.quantidade}-${item!.isCortesia}`}
+                  className="sale-summary__row"
+                >
                   <span>
                     {item!.quantidade}x {item!.nomeProduto}
+                    {item!.isCortesia ? " • cortesia" : ""}
                   </span>
-                  <strong>R$ {item!.subtotal.toFixed(2).replace(".", ",")}</strong>
+                  <strong>
+                    R$ {item!.subtotal.toFixed(2).replace(".", ",")}
+                  </strong>
                 </div>
               ))}
+            </div>
+
+            <div className="sale-summary__row sale-summary__row--meta">
+              <span>Subtotal</span>
+              <strong>R$ {subtotal.toFixed(2).replace(".", ",")}</strong>
+            </div>
+
+            <div className="sale-summary__row sale-summary__row--meta">
+              <span>Desconto</span>
+              <strong>R$ {descontoValor.toFixed(2).replace(".", ",")}</strong>
             </div>
 
             <div className="sale-summary__total">

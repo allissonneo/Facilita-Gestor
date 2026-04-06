@@ -7,6 +7,10 @@ type VendaRow = {
   cliente_nome: string | null;
   usuario_id: string;
   usuario_nome: string;
+  subtotal: number;
+  desconto_valor: number;
+  cupom: string | null;
+  observacao: string | null;
   valor_total: number;
   forma_pagamento: "Dinheiro" | "Pix" | "Cartão";
   data: string;
@@ -21,6 +25,7 @@ type VendaItemRow = {
   quantidade: number;
   preco_unitario: number;
   subtotal: number;
+  is_cortesia: boolean;
 };
 
 type VendaComItensRow = VendaRow & {
@@ -34,6 +39,10 @@ function fromRow(row: VendaComItensRow): Venda {
     clienteNome: row.cliente_nome ?? undefined,
     usuarioId: row.usuario_id,
     usuarioNome: row.usuario_nome,
+    subtotal: Number(row.subtotal ?? 0),
+    descontoValor: Number(row.desconto_valor ?? 0),
+    cupom: row.cupom ?? undefined,
+    observacao: row.observacao ?? undefined,
     valorTotal: Number(row.valor_total),
     formaPagamento: row.forma_pagamento,
     data: row.data,
@@ -43,6 +52,7 @@ function fromRow(row: VendaComItensRow): Venda {
       quantidade: item.quantidade,
       precoUnitario: Number(item.preco_unitario),
       subtotal: Number(item.subtotal),
+      isCortesia: item.is_cortesia,
     })),
   };
 }
@@ -59,7 +69,8 @@ export async function getVendas() {
         nome_produto,
         quantidade,
         preco_unitario,
-        subtotal
+        subtotal,
+        is_cortesia
       )
     `)
     .order("id", { ascending: false });
@@ -77,6 +88,10 @@ export async function createVenda(venda: Omit<Venda, "id">) {
       cliente_nome: venda.clienteNome ?? null,
       usuario_id: venda.usuarioId,
       usuario_nome: venda.usuarioNome,
+      subtotal: venda.subtotal ?? 0,
+      desconto_valor: venda.descontoValor ?? 0,
+      cupom: venda.cupom ?? null,
+      observacao: venda.observacao ?? null,
       valor_total: venda.valorTotal,
       forma_pagamento: venda.formaPagamento,
       data: venda.data,
@@ -95,6 +110,7 @@ export async function createVenda(venda: Omit<Venda, "id">) {
     quantidade: item.quantidade,
     preco_unitario: item.precoUnitario,
     subtotal: item.subtotal,
+    is_cortesia: item.isCortesia ?? false,
   }));
 
   const { error: itensError } = await supabase
@@ -133,7 +149,8 @@ export async function createVenda(venda: Omit<Venda, "id">) {
         nome_produto,
         quantidade,
         preco_unitario,
-        subtotal
+        subtotal,
+        is_cortesia
       )
     `)
     .eq("id", vendaId)

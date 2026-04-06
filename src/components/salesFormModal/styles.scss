@@ -232,3 +232,31 @@
     grid-template-columns: 1fr;
   }
 }
+.sale-form__top--triple {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sale-item-row--cortesia {
+  grid-template-columns: 1fr 120px 120px 44px;
+}
+
+.sale-item-row__checkbox {
+  input {
+    width: auto;
+    height: 18px;
+    margin-top: 12px;
+  }
+}
+
+.sale-summary__row--meta {
+  margin-top: 10px;
+}
+@media (max-width: 768px) {
+  .sale-form__top--triple {
+    grid-template-columns: 1fr;
+  }
+
+  .sale-item-row--cortesia {
+    grid-template-columns: 1fr;
+  }
+}

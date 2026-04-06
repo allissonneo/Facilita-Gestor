@@ -8,11 +8,13 @@ import Usuarios from "./pages/usuarios";
 import Login from "./pages/login";
 import ProtectedRoute from "./routes/protectedRoute";
 import RoleRoute from "./routes/roleRoutes";
+import Cortesias from "./pages/cortesias";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+
         <Route path="/login" element={<Login />} />
 
         <Route
@@ -66,6 +68,14 @@ export default function App() {
             <RoleRoute allowedRoles={["admin"]}>
               <Usuarios />
             </RoleRoute>
+          }
+        />
+        <Route
+          path="/cortesias"
+          element={
+            <ProtectedRoute>
+              <Cortesias />
+            </ProtectedRoute>
           }
         />
 

@@ -1,0 +1,68 @@
+.cortesias-page {
+  padding: 24px;
+}
+
+.cortesias-header {
+  margin-bottom: 20px;
+
+  &__eyebrow {
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-size: 1.8rem;
+    margin: 6px 0;
+  }
+
+  &__text {
+    color: var(--text-soft);
+  }
+}
+
+.cortesias-form {
+  display: grid;
+  grid-template-columns: 1fr 150px 100px 1fr auto;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  input,
+  select {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--dark-soft);
+    color: var(--text);
+  }
+}
+
+.cortesias-table {
+  background: var(--dark-soft);
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    text-align: left;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    padding-bottom: 10px;
+  }
+
+  td {
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-soft);
+  padding: 20px;
+}

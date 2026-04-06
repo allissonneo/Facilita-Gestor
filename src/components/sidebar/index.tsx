@@ -6,6 +6,7 @@ import {
   BarChart3,
   UserCog,
   LogOut,
+  Gift,
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -26,6 +27,7 @@ export default function Sidebar() {
     { label: "Produtos", icon: Package, to: "/produtos", visible: true },
     { label: "Clientes", icon: Users, to: "/clientes", visible: true },
     { label: "Vendas", icon: ShoppingCart, to: "/vendas", visible: true },
+    { label: "Cortesias", icon: Gift, to: "/cortesias", visible: true },
     {
       label: "Relatórios",
       icon: BarChart3,
